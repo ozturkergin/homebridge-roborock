@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.3] - 2026-12-23
+
+### Fixed
+- Removed non-standard `FilterChangeIndication` and `FilterLifeLevel` characteristics from the main `Switch`/`Fan` service in `CareService` for strict HAP compliance, eliminating `@homebridge/hap-nodejs` startup warnings while keeping all four dedicated `FilterMaintenance` services intact.
+
 ## [1.0.2] - 2026-05-21
 
 ### Fixed
