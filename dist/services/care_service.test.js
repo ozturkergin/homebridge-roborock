@@ -35,7 +35,6 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 const HapJs = __importStar(require("hap-nodejs"));
 const care_service_1 = require("./care_service");
-const test_mocks_1 = require("../test.mocks");
 const logger_mock_1 = require("../utils/logger.mock");
 const config_service_1 = require("./config_service");
 const device_manager_mock_1 = require("./device_manager.mock");
@@ -43,29 +42,19 @@ describe("CareService", () => {
     describe("legacyCareSensors", () => {
         let careService;
         let deviceManagerMock;
-        let fanServices;
         let hap;
         beforeEach(() => {
             hap = HapJs;
             const log = (0, logger_mock_1.getLoggerMock)();
             deviceManagerMock = (0, device_manager_mock_1.createDeviceManagerMock)();
             deviceManagerMock.property.mockReturnValue(10);
-            fanServices = jest.fn();
-            const fan = {
-                get services() {
-                    return fanServices();
-                },
-            };
             const config = (0, config_service_1.applyConfigDefaults)({ legacyCareSensors: true });
             careService = new care_service_1.CareService({
                 hap,
                 log,
                 config,
                 deviceManager: deviceManagerMock,
-            }, fan);
-        });
-        test("fan is not called", () => {
-            expect(fanServices).not.toHaveBeenCalled();
+            });
         });
         test("only 1 service is exposed", () => {
             expect(careService.services).toHaveLength(1);
@@ -83,42 +72,22 @@ describe("CareService", () => {
     describe("nativeCareSensors", () => {
         let careService;
         let deviceManagerMock;
-        let fanServices;
         let hap;
         beforeEach(() => {
-            const hbMock = (0, test_mocks_1.createHomebridgeMock)();
             hap = HapJs;
             const log = (0, logger_mock_1.getLoggerMock)();
             deviceManagerMock = (0, device_manager_mock_1.createDeviceManagerMock)();
             deviceManagerMock.property.mockReturnValue(10);
-            fanServices = jest
-                .fn()
-                .mockImplementation(() => [new hbMock.hap.Service.Fan()]);
-            const fan = {
-                get services() {
-                    return fanServices();
-                },
-            };
             const config = (0, config_service_1.applyConfigDefaults)({});
             careService = new care_service_1.CareService({
                 hap,
                 log,
                 config,
                 deviceManager: deviceManagerMock,
-            }, fan);
-        });
-        test("fan is called", () => {
-            expect(fanServices).toHaveBeenCalledTimes(1);
+            });
         });
         test("4 services are exposed", () => {
             expect(careService.services).toHaveLength(4);
-        });
-        test("the fan's service characteristic calls all getters", async () => {
-            const fanService = fanServices.mock.results[0].value[0];
-            expect(fanService.getCharacteristic.mock.results).toHaveLength(2);
-            const onCallsHandlers = fanService.getCharacteristic.mock.results.map(({ value }) => value.onGet.mock.calls[0][0]);
-            await expect(onCallsHandlers[0]()).resolves.toBe(false);
-            await expect(onCallsHandlers[1]()).resolves.toBe(99.99074074074075);
         });
         test("the FilterMaintenance services' characteristics call all getters", async () => {
             for (const service of careService.services) {

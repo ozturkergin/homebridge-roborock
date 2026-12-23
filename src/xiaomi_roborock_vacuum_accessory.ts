@@ -127,7 +127,7 @@ export class XiaomiRoborockVacuum implements AccessoryPlugin {
         : undefined,
       // ADDITIONAL HOMEKIT SERVICES
       careServices: !config.disableCareServices
-        ? new CareService(coreContext, mainService)
+        ? new CareService(coreContext)
         : undefined,
     };
   }

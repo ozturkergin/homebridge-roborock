@@ -65,7 +65,7 @@ class XiaomiRoborockVacuum {
                 : undefined,
             // ADDITIONAL HOMEKIT SERVICES
             careServices: !config.disableCareServices
-                ? new services_1.CareService(coreContext, mainService)
+                ? new services_1.CareService(coreContext)
                 : undefined,
         };
     }

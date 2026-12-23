@@ -1,7 +1,6 @@
 import { Service } from "homebridge";
 import { CoreContext } from "./types";
 import { createCareServicesClasses } from "./custom_care_service";
-import { MainService } from "./main_service";
 import { PluginServiceClass } from "./plugin_service_class";
 
 export interface CareConfig {
@@ -11,10 +10,7 @@ export interface CareConfig {
 
 export class CareService extends PluginServiceClass {
   public readonly services: Service[];
-  constructor(
-    coreContext: CoreContext,
-    private readonly mainService: MainService
-  ) {
+  constructor(coreContext: CoreContext) {
     super(coreContext);
     this.services = this.config.legacyCareSensors
       ? this.registerLegacyCustomCareService()
@@ -145,32 +141,6 @@ export class CareService extends PluginServiceClass {
   }
 
   private registerNativeCareServices(): Service[] {
-    const mainService = this.mainService.services[0]; // Hack for now
-
-    // Register the high-level state of the filters to the main device's Characteristics
-    mainService
-      .getCharacteristic(this.hap.Characteristic.FilterChangeIndication)
-      .onGet(async () => {
-        const carePercentages = await Promise.all([
-          this.getCareSensors(),
-          this.getCareFilter(),
-          this.getCareSideBrush(),
-          this.getCareMainBrush(),
-        ]);
-        return carePercentages.some((item) => item >= 100);
-      });
-    mainService
-      .getCharacteristic(this.hap.Characteristic.FilterLifeLevel)
-      .onGet(async () => {
-        const carePercentages = await Promise.all([
-          this.getCareSensors(),
-          this.getCareFilter(),
-          this.getCareSideBrush(),
-          this.getCareMainBrush(),
-        ]);
-        return 100 - Math.max(...carePercentages);
-      });
-
     // Use Homekit's native FilterMaintenance Service
     const careSensorsService = new this.hap.Service.FilterMaintenance(
       "Care indicator sensors",
