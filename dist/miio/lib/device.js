@@ -1,6 +1,5 @@
 "use strict";
 const util = require("util");
-const isDeepEqual = require("deep-equal");
 const { Thing, Polling } = require("abstract-things");
 const DeviceManagement = require("./management");
 const IDENTITY_MAPPER = (v) => v;
@@ -136,7 +135,7 @@ module.exports = Thing.type((Parent) => class extends Parent.with(Polling) {
     }
     setProperty(key, value) {
         const oldValue = this._properties[key];
-        if (!isDeepEqual(oldValue, value)) {
+        if (!util.isDeepStrictEqual(oldValue, value)) {
             this._properties[key] = value;
             this.debug("Property", key, "changed from", oldValue, "to", value);
             this.propertyUpdated(key, value, oldValue);

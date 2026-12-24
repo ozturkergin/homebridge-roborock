@@ -142,7 +142,7 @@ class DeviceManager {
         }
         else {
             const model = (device || {}).miioModel;
-            this.log.error(`Device "${model}" is not registered as a vacuum cleaner! If you think it should be, please open an issue at https://github.com/homebridge-xiaomi-roborock-vacuum/homebridge-xiaomi-roborock-vacuum/issues/new and provide this line.`);
+            this.log.error(`Device "${model}" is not registered as a vacuum cleaner! If you think it should be, please open an issue at ozturkergin/homebridge-roborock and provide this line.`);
             this.log.debug(device);
             device.destroy();
         }

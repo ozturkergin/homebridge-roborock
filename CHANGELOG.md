@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.4] - 2026-12-24
+
+### Security & Dependencies
+- Upgraded `semver` to `^7.8.6` to fix ReDoS vulnerability (`CVE-2026-137201` / `GHSA-rfgr-cjwv-66j6`).
+- Replaced `deep-equal` with Node.js built-in `util.isDeepStrictEqual` in `src/miio/lib/device.js`, removing ~35 transitive dependencies and their Socket.dev alerts.
+- Restored `devDependencies` in `package.json` to match `package-lock.json`.
+- Updated the unrecognized-device issue log message in `DeviceManager` to reference `ozturkergin/homebridge-roborock`.
+
 ## [1.0.3] - 2026-12-23
 
 ### Fixed
