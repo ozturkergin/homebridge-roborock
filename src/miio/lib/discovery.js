@@ -6,8 +6,8 @@ const {
   search,
   addService,
   removeService,
-} = require("tinkerhub-discovery");
-const { Children } = require("abstract-things");
+} = require("./local-discovery");
+const { Children } = require("./thing");
 
 const util = require("util");
 const dns = require("dns");

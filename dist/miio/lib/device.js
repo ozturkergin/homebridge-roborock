@@ -1,6 +1,6 @@
 "use strict";
 const util = require("util");
-const { Thing, Polling } = require("abstract-things");
+const { Thing, Polling } = require("./thing");
 const DeviceManagement = require("./management");
 const IDENTITY_MAPPER = (v) => v;
 module.exports = Thing.type((Parent) => class extends Parent.with(Polling) {

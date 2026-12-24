@@ -1,5 +1,5 @@
 "use strict";
-const { Thing, BatteryLevel } = require("abstract-things");
+const { Thing, BatteryLevel } = require("../../thing");
 module.exports = Thing.mixin((Parent) => class extends Parent.with(BatteryLevel) {
     propertyUpdated(key, value) {
         if (key === "batteryLevel") {

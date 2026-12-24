@@ -1,6 +1,5 @@
 "use strict";
-const { ChargingState, AutonomousCharging } = require("abstract-things");
-const { Vacuum, AdjustableFanSpeed, AutonomousCleaning, SpotCleaning, } = require("abstract-things/climate");
+const { ChargingState, AutonomousCharging, Vacuum, AdjustableFanSpeed, AutonomousCleaning, SpotCleaning, } = require("../thing");
 const MiioApi = require("../device");
 const BatteryLevel = require("./capabilities/battery-level");
 const checkResult = require("../checkResult");

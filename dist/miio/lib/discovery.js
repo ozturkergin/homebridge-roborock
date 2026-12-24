@@ -1,6 +1,6 @@
 "use strict";
-const { TimedDiscovery, BasicDiscovery, search, addService, removeService, } = require("tinkerhub-discovery");
-const { Children } = require("abstract-things");
+const { TimedDiscovery, BasicDiscovery, search, addService, removeService, } = require("./local-discovery");
+const { Children } = require("./thing");
 const util = require("util");
 const dns = require("dns");
 const network = require("./network");

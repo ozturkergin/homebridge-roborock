@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.5] - 2026-12-24
+
+### Security & Dependencies
+- Replaced unmaintained `abstract-things` and `tinkerhub-discovery` dependencies with lightweight local implementations in `src/miio/lib/thing.js` and `src/miio/lib/local-discovery.js`.
+- Eliminated all remaining High-severity Socket.dev alerts, the transitive `debug@3.2.6` ReDoS vulnerability (`GHSA-gxpj-cx7g-858c`), deprecated `appdirectory`, and ~50 legacy transitive dependencies.
+
 ## [1.0.4] - 2026-12-24
 
 ### Security & Dependencies

@@ -1,6 +1,6 @@
 "use strict";
 
-const { Thing, BatteryLevel } = require("abstract-things");
+const { Thing, BatteryLevel } = require("../../thing");
 
 module.exports = Thing.mixin(
   (Parent) =>
